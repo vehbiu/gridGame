@@ -1,0 +1,25 @@
+.grid-btn {
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+    /*remove c olor on the outside (the ridge color)*/
+    -fx-background-color: #e7e7e7;
+    -fx-border-color: #cccccc;
+    -fx-border-width: 1px;
+    /*-fx-border-color: black;*/
+    /*-fx-border-width: 1;*/
+    /*-fx-font-size: 20;*/
+    /*-fx-font-weight: bold;*/
+    /*-fx-text-fill: black;*/
+    /*-fx-pref-width: 100;*/
+    /*-fx-pref-height: 100;*/
+}
+.border {
+    -fx-background-color: #b3b3b3;
+    /*-fx-border-width: 1px;*/
+    -fx-border-color: #999999;
+}
+
+.border:hover {
+    -fx-background-color: #a6a6a6;
+    transition: -fx-background-color 0.5s ease;
+}
