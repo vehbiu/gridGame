@@ -23,3 +23,7 @@
     -fx-background-color: #a6a6a6;
     transition: -fx-background-color 0.5s ease;
 }
+
+.grid-btn:disabled {
+    -fx-opacity: 1.0;
+}
