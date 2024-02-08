@@ -6,7 +6,13 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
 import me.vehbi.gridgame.game.BoardItem;
+import me.vehbi.gridgame.game.Player;
+import me.vehbi.gridgame.util.NotifUtil;
+import me.vehbi.gridgame.views.PlayerPicker;
+
+import java.util.ArrayList;
 
 public class GameController {
     @FXML
@@ -18,6 +24,20 @@ public class GameController {
 
     @FXML
     private void initialize() {
+        for (int i = 1; i < 10 + 1; i ++) {
+            String name = NotifUtil.showInput("Enter player " + i + " name");
+            if (name == null || name.isEmpty()) {
+                if (PlayerPicker.players.getItems().size() < 2) {
+                    NotifUtil.showError("You must have at least 2 players");
+                    i--;
+                    continue;
+                }
+                break;
+            }
+            PlayerPicker.players.getItems().add(new Player(name));
+        }
+        PlayerPicker.start();
+
         for (int i = 0; i < SIZE; i ++) {
             for (int j = 0; j < SIZE; j++) {
                 Button btn = new Button();

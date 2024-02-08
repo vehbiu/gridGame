@@ -1,6 +1,7 @@
 module me.vehbi.gridgame {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.desktop;
 
 
     opens me.vehbi.gridgame to javafx.fxml;

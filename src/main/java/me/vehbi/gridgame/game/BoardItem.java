@@ -9,9 +9,6 @@ import me.vehbi.gridgame.GameController;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
-enum BorderPos {
-    TOP, BOTTOM, RIGHT, LEFT;
-}
 
 public class BoardItem {
     private final Button button;
@@ -58,20 +55,20 @@ public class BoardItem {
         return y == (GameController.SIZE - 1);
     }
 
-    public BorderPos getBorderPos() {
+    public Position getBorderPos() {
         if (isTop()) {
-            return BorderPos.TOP;
+            return Position.TOP;
         } else if (isBottom()) {
-            return BorderPos.BOTTOM;
+            return Position.BOTTOM;
         } else if (isLeft()) {
-            return BorderPos.LEFT;
+            return Position.LEFT;
         } else {
-            return BorderPos.RIGHT;
+            return Position.RIGHT;
         }
     }
 
     public void moveWithTimer() {
-        final BorderPos startedPos = getBorderPos();
+        final Position startedPos = getBorderPos();
         final long[] lastWent = {System.currentTimeMillis() + 500};
         AtomicInteger newX = new AtomicInteger(x);
         AtomicInteger newY = new AtomicInteger(y);
@@ -104,7 +101,7 @@ public class BoardItem {
                 lastWent[0] = System.currentTimeMillis();
 
                 System.out.println("Okay going");
-                if (startedPos == BorderPos.TOP) {
+                if (startedPos == Position.TOP) {
                     if (newX.get() < GameController.SIZE - 1) {
                         if (newX.get() != 0) {
                             GameController.board[newX.get() - 1][y].getButton().setText("");
@@ -113,7 +110,7 @@ public class BoardItem {
                     } else {
                         _stop();
                     }
-                } else if (startedPos == BorderPos.RIGHT) {
+                } else if (startedPos == Position.RIGHT) {
                     if (newY.get() > 0) {
                         if (newY.get() != GameController.SIZE - 1) {
                             GameController.board[x][newY.get() + 1].getButton().setText("");
@@ -122,7 +119,7 @@ public class BoardItem {
                     } else {
                         _stop();
                     }
-                } else if (startedPos == BorderPos.BOTTOM) {
+                } else if (startedPos == Position.BOTTOM) {
                     if (newX.get() > 0) {
                         if (newX.get() != GameController.SIZE - 1) {
                             GameController.board[newX.get() + 1][y].getButton().setText("");
@@ -131,7 +128,7 @@ public class BoardItem {
                     } else {
                         _stop();
                     }
-                } else if (startedPos == BorderPos.LEFT) {
+                } else if (startedPos == Position.LEFT) {
                     if (newY.get() < GameController.SIZE - 1) {
                         if (newY.get() != 0) {
                             GameController.board[x][newY.get() - 1].getButton().setText("");
