@@ -69,7 +69,7 @@ public class BoardItem {
 
     public void moveWithTimer() {
         final Position startedPos = getBorderPos();
-        final long[] lastWent = {System.currentTimeMillis() + 500};
+        final long[] lastWent = {System.currentTimeMillis() - 500};
         AtomicInteger newX = new AtomicInteger(x);
         AtomicInteger newY = new AtomicInteger(y);
         for (int i = 0; i < GameController.SIZE; i++) {

@@ -27,16 +27,17 @@ public class GameController {
         for (int i = 1; i < 10 + 1; i ++) {
             String name = NotifUtil.showInput("Enter player " + i + " name");
             if (name == null || name.isEmpty()) {
-                if (PlayerPicker.players.getItems().size() < 2) {
+                if (PlayerPicker.getPlayers().size() < 2) {
                     NotifUtil.showError("You must have at least 2 players");
                     i--;
                     continue;
                 }
                 break;
             }
-            PlayerPicker.players.getItems().add(new Player(name));
+            PlayerPicker.addPlayer(new Player(name));
         }
         PlayerPicker.start();
+        PlayerPicker.setCurrent(PlayerPicker.getPlayers().getFirst());
 
         for (int i = 0; i < SIZE; i ++) {
             for (int j = 0; j < SIZE; j++) {
@@ -58,6 +59,7 @@ public class GameController {
                         System.out.println(y);
                         System.out.println("Clicked");
                         board[x][y].moveWithTimer();
+                        PlayerPicker.next();
                     });
                 } else {
                     System.out.println("Setting cursor to disabled");
@@ -67,20 +69,4 @@ public class GameController {
             }
         }
     }
-//
-//    public static void render() {
-//        for (int i = 0; i < SIZE; i ++) {
-//            for (int j = 0; j < SIZE; j++) {
-//                board[i][j] = boardData[i][j];
-//            }
-//        }
-//
-//    }
-
-//    private final void update() {
-//        for (int i = 0; i < SIZE; i ++) {
-//            for (int j = 0; j < SIZE; j++) {
-//            }
-//        }
-//    }
 }
