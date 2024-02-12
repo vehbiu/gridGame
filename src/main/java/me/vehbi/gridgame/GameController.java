@@ -7,8 +7,11 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import me.vehbi.gridgame.game.BoardItem;
 import me.vehbi.gridgame.game.Player;
+import me.vehbi.gridgame.game.items.impl.Obstacle;
 import me.vehbi.gridgame.util.NotifUtil;
 import me.vehbi.gridgame.views.PlayerPicker;
 
@@ -24,50 +27,58 @@ public class GameController {
 
     @FXML
     private void initialize() {
-        for (int i = 1; i < 10 + 1; i ++) {
-            String name = NotifUtil.showInput("Enter player " + i + " name");
-            if (name == null || name.isEmpty()) {
-                if (PlayerPicker.getPlayers().size() < 2) {
-                    NotifUtil.showError("You must have at least 2 players");
-                    i--;
-                    continue;
-                }
-                break;
-            }
-            PlayerPicker.addPlayer(new Player(name));
-        }
+//        for (int i = 1; i < 10 + 1; i ++) {
+//            String name = NotifUtil.showInput("Enter player " + i + " name");
+//            if (name == null || name.isEmpty()) {
+//                if (PlayerPicker.getPlayers().size() < 2) {
+//                    NotifUtil.showError("You must have at least 2 players");
+//                    i--;
+//                    continue;
+//                }
+//                break;
+//            }
+//            PlayerPicker.addPlayer(new Player(name));
+//        }
+        PlayerPicker.addPlayer(new Player("Player 1"));
+        PlayerPicker.addPlayer(new Player("Player 2"));
+        PlayerPicker.addPlayer(new Player("Player 3"));
+        PlayerPicker.addPlayer(new Player("Player 4"));
+        PlayerPicker.addPlayer(new Player("Player 5"));
+        PlayerPicker.setCurrent(PlayerPicker.getRandom());
         PlayerPicker.start();
-        PlayerPicker.setCurrent(PlayerPicker.getPlayers().getFirst());
 
         for (int i = 0; i < SIZE; i ++) {
             for (int j = 0; j < SIZE; j++) {
                 Button btn = new Button();
+                btn.setFont(Font.font("Verdana", FontWeight.BLACK,15));
                 btn.setText("");
                 btn.setMinSize(40, 40);
                 btn.setPrefSize(40, 40);
                 board[j][i] = new BoardItem(btn, j, i);
-                System.out.println(btn.getStylesheets());
+                if ((Math.random() < 0.1) && !board[j][i].isBorder()) {
+                    board[j][i].setItem(new Obstacle());
+                }
+//                System.out.println(btn.getStylesheets());
                 btn.getStyleClass().add("grid-btn");
+                final int x = j;
+                final int y = i;
                 if (board[j][i].isBorder()) {
                     btn.setCursor(Cursor.HAND);
                     btn.getStyleClass().add("border");
-                    final int x = j;
-                    final int y = i;
                     btn.setOnMouseClicked(e -> {
-                        System.out.println("X, Y");
-                        System.out.println(x);
-                        System.out.println(y);
-                        System.out.println("Clicked");
+                        if (IS_MOVING) return;
                         board[x][y].moveWithTimer();
                         PlayerPicker.next();
                     });
                 } else {
-                    System.out.println("Setting cursor to disabled");
-//                    final int x = j;
-//                    final int y = i;
-//                    btn.setOnMouseClicked(e -> {
-//                        System.out.println("Pressed at " + (x+1) + ", " + (y+1));
-//                    });
+                    btn.setOnMouseClicked(e -> {
+//                        System.out.println("=".repeat(20));
+//                        System.out.printf("Clicked (%d, %d)\n", x, y);
+//                        System.out.println("=".repeat(20));
+                        if (board[x][y].getItem() != null) {
+                            board[x][y].getItem().onMouseClick(x, y);
+                        }
+                    });
                     btn.setCursor(disabledCursor);
                 }
                 gPane.add(btn, j, i);
