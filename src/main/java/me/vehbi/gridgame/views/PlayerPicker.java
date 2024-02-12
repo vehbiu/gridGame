@@ -29,6 +29,7 @@ public final class PlayerPicker extends Application {
     }
     public static void setCurrent(Player player) {
         selected = player;
+        players.getSelectionModel().select(player);
         current.setText("Current: " + (selected == null ? "" : selected.getName()));
     }
 

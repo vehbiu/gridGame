@@ -45,14 +45,14 @@ public class GameController {
                 btn.setText("");
                 btn.setMinSize(40, 40);
                 btn.setPrefSize(40, 40);
-                board[i][j] =  new BoardItem(btn, i, j);
+                board[j][i] = new BoardItem(btn, j, i);
                 System.out.println(btn.getStylesheets());
                 btn.getStyleClass().add("grid-btn");
-                if (board[i][j].isBorder()) {
+                if (board[j][i].isBorder()) {
                     btn.setCursor(Cursor.HAND);
                     btn.getStyleClass().add("border");
-                    final int x = i;
-                    final int y = j;
+                    final int x = j;
+                    final int y = i;
                     btn.setOnMouseClicked(e -> {
                         System.out.println("X, Y");
                         System.out.println(x);
@@ -63,6 +63,11 @@ public class GameController {
                     });
                 } else {
                     System.out.println("Setting cursor to disabled");
+//                    final int x = j;
+//                    final int y = i;
+//                    btn.setOnMouseClicked(e -> {
+//                        System.out.println("Pressed at " + (x+1) + ", " + (y+1));
+//                    });
                     btn.setCursor(disabledCursor);
                 }
                 gPane.add(btn, j, i);

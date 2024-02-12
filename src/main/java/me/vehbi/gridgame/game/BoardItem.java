@@ -14,11 +14,14 @@ public class BoardItem {
     private final Button button;
     private int x;
     private int y;
+
     public BoardItem(Button button, int x, int y) {
         this.button = button;
         this.x = x;
         this.y = y;
     }
+
+    private boolean isOccupied = false;
 
     public Button getButton() {
         return button;
@@ -31,6 +34,7 @@ public class BoardItem {
     public void setY(int y) {
         this.y = y;
     }
+
     public int getX() {
         return x;
     }
@@ -42,17 +46,23 @@ public class BoardItem {
     public boolean isBorder() {
         return x == 0 || x == (GameController.SIZE - 1) || y == 0 || y == (GameController.SIZE - 1);
     }
+
     public boolean isTop() {
         return x == 0;
     }
+
     public boolean isBottom() {
-        return x == (GameController.SIZE - 1);
+        return y == (GameController.SIZE - 1);
     }
+
     public boolean isLeft() {
         return y == 0;
     }
+
     public boolean isRight() {
-        return y == (GameController.SIZE - 1);
+        return x == (GameController.SIZE - 1);
+//        return y == (GameController.SIZE - 1);
+
     }
 
     public Position getBorderPos() {
@@ -88,6 +98,7 @@ public class BoardItem {
                         GameController.board[i][j].getButton().setDisable(false);
                     }
                 }
+                GameController.board[newX.get()][newY.get()].setOccupied(true);
                 stop();
             }
 
@@ -101,45 +112,68 @@ public class BoardItem {
                 lastWent[0] = System.currentTimeMillis();
 
                 System.out.println("Okay going");
-                if (startedPos == Position.TOP) {
-                    if (newX.get() < GameController.SIZE - 1) {
-                        if (newX.get() != 0) {
-                            GameController.board[newX.get() - 1][y].getButton().setText("");
+//                if (startedPos == Position.RIGHT) {
+//                    if (newY.get() <= 0 || GameController.board[newX.get() - 1][newY.get()].isOccupied()) {
+//                        _stop();
+//                        return;
+//                    }
+//                }
+//                System.out.println("StartedPos: " + startedPos);
+                switch (startedPos) {
+//                    case TOP -> {
+//                        if (newX.get() > GameController.SIZE - 1 || GameController.board[newX.get() + 1][y].isOccupied()) {
+//                            _stop();
+//                            return;
+//                        }
+//                        GameController.board[newX.getAndIncrement()][y].getButton().setText("X");
+//                        GameController.board[newX.get() - 1][y].getButton().setText("");
+//                        break;
+//                    }
+//                    case RIGHT -> {
+//                        if (newX.get() <= 0 || GameController.board[newX.get() - 1][newY.get()].isOccupied()) {
+//                            _stop();
+//                            return;
+//                        }
+//                        GameController.board[newX.get()][y].getButton().setText("");
+//                        GameController.board[newX.getAndDecrement()][y].getButton().setText("X");
+//                        break;
+//                    }
+                    case BOTTOM -> {
+                        if (newY.get() <= 0 || GameController.board[x][newY.get() - 1].isOccupied()) {
+                            _stop();
+                            return;
                         }
-                        GameController.board[newX.getAndIncrement()][y].getButton().setText("X");
-                    } else {
-                        _stop();
+//                        GameController.board[x][newY.getAndDecrement()].getButton().setText("X");
+                        GameController.board[x][newY.get()].getButton().setText("");
+                        GameController.board[x][newY.getAndDecrement()-1].getButton().setText("X");
+                        System.out.println(GameController.board[x][newY.get()].getButton().getText());
+//
+//                        System.out.println(GameController.board[x][newY.get()].getButton().getText());
+//                        break;
+//                        GameController.board[x][newY.get()+1].getButton().setText("");
                     }
-                } else if (startedPos == Position.RIGHT) {
-                    if (newY.get() > 0) {
-                        if (newY.get() != GameController.SIZE - 1) {
-                            GameController.board[x][newY.get() + 1].getButton().setText("");
-                        }
-                        GameController.board[x][newY.getAndDecrement()].getButton().setText("X");
-                    } else {
-                        _stop();
-                    }
-                } else if (startedPos == Position.BOTTOM) {
-                    if (newX.get() > 0) {
-                        if (newX.get() != GameController.SIZE - 1) {
-                            GameController.board[newX.get() + 1][y].getButton().setText("");
-                        }
-                        GameController.board[newX.getAndDecrement()][y].getButton().setText("X");
-                    } else {
-                        _stop();
-                    }
-                } else if (startedPos == Position.LEFT) {
-                    if (newY.get() < GameController.SIZE - 1) {
-                        if (newY.get() != 0) {
-                            GameController.board[x][newY.get() - 1].getButton().setText("");
-                        }
-                        GameController.board[x][newY.getAndIncrement()].getButton().setText("X");
-                    } else {
-                        _stop();
-                    }
+//                    case LEFT -> {
+//                        if ((newY.get() < GameController.SIZE - 1) || GameController.board[x][newY.get() + 1].isOccupied()) {
+//                            _stop();
+//                            return;
+//                        }
+//                        GameController.board[x][newY.getAndIncrement()].getButton().setText("X");
+//                        GameController.board[x][newY.get() - 1].getButton().setText("");
+//                        break;
+//                    }
+
                 }
+
             }
         }).start();
 
+    }
+
+    public boolean isOccupied() {
+        return isOccupied;
+    }
+
+    public void setOccupied(boolean occupied) {
+        isOccupied = occupied;
     }
 }
