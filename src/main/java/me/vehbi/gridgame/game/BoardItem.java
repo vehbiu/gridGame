@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import me.vehbi.gridgame.GameController;
 import me.vehbi.gridgame.game.items.Item;
+import me.vehbi.gridgame.game.items.impl.Obstacle;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -90,6 +91,8 @@ public class BoardItem {
                 }
             }
         }
+
+        final Item itm = new Obstacle();
         (new AnimationTimer() {
             @FXML
             private void _stop() {
@@ -118,16 +121,17 @@ public class BoardItem {
                             _stop();
                             return;
                         }
-                        GameController.board[x][newY.get()].getButton().setText("");
-                        GameController.board[x][newY.decrementAndGet()].getButton().setText("X");
+                        System.out.println("Moving to " + newY.get());
+                        GameController.board[x][newY.get()].setItem(null);
+                        GameController.board[x][newY.decrementAndGet()].setItem(itm);
                     }
                     case TOP -> {
                         if (newY.get() >= (GameController.SIZE - 1) || GameController.board[x][newY.get() + 1].cantMove()) {
                             _stop();
                             return;
                         }
-                        GameController.board[x][newY.get()].getButton().setText("");
-                        GameController.board[x][newY.incrementAndGet()].getButton().setText("X");
+                        GameController.board[x][newY.get()].setItem(null);
+                        GameController.board[x][newY.incrementAndGet()].setItem(itm);
                     }
 
                     case LEFT -> {
@@ -135,8 +139,8 @@ public class BoardItem {
                             _stop();
                             return;
                         }
-                        GameController.board[newX.get()][y].getButton().setText("");
-                        GameController.board[newX.incrementAndGet()][y].getButton().setText("X");
+                        GameController.board[newX.get()][y].setItem(null);
+                        GameController.board[newX.incrementAndGet()][y].setItem(itm);
                     }
 
                     case RIGHT -> {
@@ -144,8 +148,8 @@ public class BoardItem {
                             _stop();
                             return;
                         }
-                        GameController.board[newX.get()][y].getButton().setText("");
-                        GameController.board[newX.decrementAndGet()][y].getButton().setText("X");
+                        GameController.board[newX.get()][y].setItem(null);
+                        GameController.board[newX.decrementAndGet()][y].setItem(itm);
                     }
 
                 }
@@ -156,9 +160,10 @@ public class BoardItem {
     }
 
     public boolean cantMove() {
-        return isOccupied || isBorder() || (
-                GameController.board[x][y].getItem() != null
-        );
+        return isOccupied || isBorder() || item != null;
+//        return isOccupied || isBorder() || (
+//                GameController.board[x][y].getItem() != null
+//        );
     }
 
     public void setOccupied(boolean occupied) {
@@ -171,6 +176,7 @@ public class BoardItem {
 
     public void setItem(Item item) {
         this.item = item;
-        this.button.setText(item.getSymbol());
+        System.out.println("Setting item " + item);
+        this.button.setText(item == null ? "" : item.getSymbol());
     }
 }

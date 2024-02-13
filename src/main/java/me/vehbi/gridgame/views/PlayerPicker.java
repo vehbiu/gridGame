@@ -14,12 +14,14 @@ import me.vehbi.gridgame.Application;
 import me.vehbi.gridgame.game.Player;
 
 import javafx.scene.control.ListView;
+import me.vehbi.gridgame.game.items.Item;
 
 public final class PlayerPicker extends Application {
     private static final ListView<Player> players = new ListView<>();
     private static Player selected;
     private static final Text current = new Text("None Selected");
     private static final Text playerInfo = new Text("Player Info");
+    private static final ListView<Item> playerItems = new ListView<>();
 
     static {
         current.setFont(Font.font("Verdana", FontWeight.BOLD, 20));
