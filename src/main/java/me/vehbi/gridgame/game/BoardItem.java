@@ -106,21 +106,11 @@ public class BoardItem {
 
             @Override
             public void handle(long l) {
-//                System.out.println(l);
                 if (System.currentTimeMillis() - lastWent[0] < 75) {
                     return;
                 }
                 GameController.IS_MOVING = true;
                 lastWent[0] = System.currentTimeMillis();
-
-//                System.out.println("Okay going");
-//                if (startedPos == Position.RIGHT) {
-//                    if (newY.get() <= 0 || GameController.board[newX.get() - 1][newY.get()].isOccupied()) {
-//                        _stop();
-//                        return;
-//                    }
-//                }
-//                System.out.println("StartedPos: " + startedPos);
                 switch (startedPos) {
 
                     case BOTTOM -> {
@@ -130,7 +120,6 @@ public class BoardItem {
                         }
                         GameController.board[x][newY.get()].getButton().setText("");
                         GameController.board[x][newY.decrementAndGet()].getButton().setText("X");
-//
                     }
                     case TOP -> {
                         if (newY.get() >= (GameController.SIZE - 1) || GameController.board[x][newY.get() + 1].cantMove()) {
@@ -164,10 +153,6 @@ public class BoardItem {
             }
         }).start();
 
-    }
-
-    public boolean isOccupied() {
-        return isOccupied;
     }
 
     public boolean cantMove() {

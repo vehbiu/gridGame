@@ -1,5 +1,6 @@
 package me.vehbi.gridgame;
 
+import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
 import javafx.scene.Cursor;
 import javafx.scene.control.Button;
@@ -45,6 +46,8 @@ public class GameController {
         PlayerPicker.addPlayer(new Player("Player 4"));
         PlayerPicker.addPlayer(new Player("Player 5"));
         PlayerPicker.setCurrent(PlayerPicker.getRandom());
+
+
         PlayerPicker.start();
 
         for (int i = 0; i < SIZE; i ++) {

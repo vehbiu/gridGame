@@ -1,6 +1,7 @@
 package me.vehbi.gridgame.views;
 
 import javafx.collections.ObservableList;
+import javafx.event.Event;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.layout.VBox;
@@ -55,7 +56,7 @@ public final class PlayerPicker extends Application {
 
     public static void start() {
         Stage stage = new Stage();
-//        always on top right
+        stage.setOnCloseRequest(Event::consume);
         stage.setTitle("Player Picker");
 //        players.setDisable(true);
         VBox container = new VBox();
