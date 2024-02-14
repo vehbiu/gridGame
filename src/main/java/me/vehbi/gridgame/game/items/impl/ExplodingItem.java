@@ -16,7 +16,7 @@ public class ExplodingItem extends Item {
     @Override
     public void onMouseClick(final int x, final int y) {
         System.out.println("Exploding item clicked at (" + x + ", " + y + ")");
-        final ArrayList<Item> nearItems = new ArrayList<>();
+//        final ArrayList<Item> nearItems = new ArrayList<>();
         for (int i = 0; i < GameController.SIZE; i++) {
             for (int j = 0; j < GameController.SIZE; j++) {
                 if (Math.abs(i - x) < RADIUS && Math.abs(j - y) < RADIUS) {
@@ -43,7 +43,7 @@ public class ExplodingItem extends Item {
                             stop();
                         }
                     }).start();
-                    if (item != null) nearItems.add(item);
+//                    if (item != null) nearItems.add(item);
                 }
             }
         }
