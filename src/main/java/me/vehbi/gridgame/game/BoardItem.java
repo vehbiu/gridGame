@@ -6,6 +6,7 @@ import javafx.scene.control.Button;
 import me.vehbi.gridgame.GameController;
 import me.vehbi.gridgame.game.items.Item;
 import me.vehbi.gridgame.game.items.impl.Obstacle;
+import me.vehbi.gridgame.views.PlayerPicker;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -92,7 +93,9 @@ public class BoardItem {
             }
         }
 
-        final Item itm = new Obstacle();
+        final OwnedItem oitem = PlayerPicker.getSelectedItem();
+        oitem.remove(1);
+        final Item itm = oitem.getItem();
         (new AnimationTimer() {
             @FXML
             private void _stop() {
@@ -121,7 +124,7 @@ public class BoardItem {
                             _stop();
                             return;
                         }
-                        System.out.println("Moving to " + newY.get());
+//                        System.out.println("Moving to " + newY.get());
                         GameController.board[x][newY.get()].setItem(null);
                         GameController.board[x][newY.decrementAndGet()].setItem(itm);
                     }
@@ -176,7 +179,7 @@ public class BoardItem {
 
     public void setItem(Item item) {
         this.item = item;
-        System.out.println("Setting item " + item);
+//        System.out.println("Setting item " + item);
         this.button.setText(item == null ? "" : item.getSymbol());
     }
 }

@@ -11,6 +11,7 @@ import javafx.scene.text.Text;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import me.vehbi.gridgame.Application;
+import me.vehbi.gridgame.game.OwnedItem;
 import me.vehbi.gridgame.game.Player;
 
 import javafx.scene.control.ListView;
@@ -21,13 +22,17 @@ public final class PlayerPicker extends Application {
     private static Player selected;
     private static final Text current = new Text("None Selected");
     private static final Text playerInfo = new Text("Player Info");
-    private static final ListView<Item> playerItems = new ListView<>();
+    private static final ListView<OwnedItem> playerItems = new ListView<>();
 
     static {
         current.setFont(Font.font("Verdana", FontWeight.BOLD, 20));
 //        current.setStyle("-fx-margin: 30px");
     }
 
+    public static OwnedItem getSelectedItem() {
+        OwnedItem s = playerItems.getSelectionModel().getSelectedItem();
+        return (s != null) ? s : selected.getItems().get(0);
+    }
     public static ObservableList<Player> getPlayers() {
         return players.getItems();
     }
@@ -45,6 +50,8 @@ public final class PlayerPicker extends Application {
         if (selected == null) return;
         current.setText(selected.getName());
         playerInfo.setText(String.format("Score: %d", selected.getScore()));
+        playerItems.getItems().clear();
+        playerItems.getItems().addAll(selected.getItems());
     }
 
     public static void next() {
@@ -63,11 +70,16 @@ public final class PlayerPicker extends Application {
 //        players.setDisable(true);
         VBox container = new VBox();
         container.setPadding(new Insets(10));
-        container.getChildren().add(current);
-        container.getChildren().add(playerInfo);
+        container.setSpacing(10);
+//        playerItems.setPrefHeight(200);
+        VBox currentAndScore = new VBox();
+        currentAndScore.getChildren().add(current);
+        currentAndScore.getChildren().add(playerInfo);
+        container.getChildren().add(currentAndScore);
         container.getChildren().add(players);
+        container.getChildren().add(playerItems);
 
-        stage.setScene(new Scene(container, 200, 200));
+        stage.setScene(new Scene(container, 200, 300));
         stage.setX(Screen.getPrimary().getVisualBounds().getMaxX() - (stage.getWidth() + 20));
 
         stage.show();
