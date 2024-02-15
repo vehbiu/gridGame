@@ -15,6 +15,7 @@ import me.vehbi.gridgame.game.Player;
 import me.vehbi.gridgame.game.items.impl.Obstacle;
 import me.vehbi.gridgame.util.NotifUtil;
 import me.vehbi.gridgame.views.PlayerPicker;
+import me.vehbi.gridgame.views.ShopView;
 
 import java.util.ArrayList;
 
@@ -49,6 +50,7 @@ public class GameController {
 
 
         PlayerPicker.start();
+        ShopView.start();
 
         for (int i = 0; i < SIZE; i ++) {
             for (int j = 0; j < SIZE; j++) {
@@ -71,7 +73,8 @@ public class GameController {
                     btn.setOnMouseClicked(e -> {
                         if (IS_MOVING) return;
                         board[x][y].moveWithTimer();
-                        PlayerPicker.next();
+                        PlayerPicker.reloadData();
+//                        PlayerPicker.next();
                     });
                 } else {
                     btn.setOnMouseClicked(e -> {

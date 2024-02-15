@@ -4,6 +4,7 @@ import javafx.collections.ObservableList;
 import javafx.event.Event;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
@@ -54,6 +55,11 @@ public final class PlayerPicker extends Application {
         playerItems.getItems().addAll(selected.getItems());
     }
 
+    public static void reloadData() {
+        playerItems.refresh();
+//        setCurrent(selected);
+    }
+
     public static void next() {
         int i = players.getItems().indexOf(selected);
         if (i == players.getItems().size() - 1) {
@@ -62,25 +68,35 @@ public final class PlayerPicker extends Application {
         }
         setCurrent(players.getItems().get(i + 1));
     }
+    public static Player getSelected() {
+        return selected;
+    }
 
     public static void start() {
         Stage stage = new Stage();
         stage.setOnCloseRequest(Event::consume);
         stage.setTitle("Player Picker");
-//        players.setDisable(true);
-        VBox container = new VBox();
+
+        final VBox container = new VBox();
         container.setPadding(new Insets(10));
         container.setSpacing(10);
-//        playerItems.setPrefHeight(200);
-        VBox currentAndScore = new VBox();
+
+        final VBox currentAndScore = new VBox();
         currentAndScore.getChildren().add(current);
         currentAndScore.getChildren().add(playerInfo);
         container.getChildren().add(currentAndScore);
         container.getChildren().add(players);
         container.getChildren().add(playerItems);
 
+        /* Next Player Button */
+        final Button next = new Button("Next Player");
+        next.setPrefWidth(200);
+        next.setOnAction(e -> next());
+        container.getChildren().add(next);
+
         stage.setScene(new Scene(container, 200, 300));
-        stage.setX(Screen.getPrimary().getVisualBounds().getMaxX() - (stage.getWidth() + 20));
+        stage.setWidth(200);
+        stage.setX(stage.getWidth() + 100);
 
         stage.show();
     }

@@ -2,20 +2,25 @@ package me.vehbi.gridgame.game.items.impl;
 
 import javafx.animation.AnimationTimer;
 import me.vehbi.gridgame.GameController;
+import me.vehbi.gridgame.game.Player;
 import me.vehbi.gridgame.game.items.Item;
 
 import java.util.ArrayList;
 
 public class ExplodingItem extends Item {
     public ExplodingItem() {
-        super("\uD83D\uDCA3");
+        super("Bomb", "\uD83D\uDCA3");
     }
+    public ExplodingItem(Player owner) {
+        super("Bomb", "\uD83D\uDCA3", owner);
+    }
+    public final static int PRICE = 50;
     private final int RADIUS = 3;
     final long ANIMATION_TIME = 100_000_000L;
 
     @Override
-    public void onMouseClick(final int x, final int y) {
-        System.out.println("Exploding item clicked at (" + x + ", " + y + ")");
+    public void _onMouseClick(final int x, final int y) {
+//        System.out.println("Exploding item clicked at (" + x + ", " + y + ")");
 //        final ArrayList<Item> nearItems = new ArrayList<>();
         for (int i = 0; i < GameController.SIZE; i++) {
             for (int j = 0; j < GameController.SIZE; j++) {
@@ -61,6 +66,11 @@ public class ExplodingItem extends Item {
 
 
 //        System.out.println("Obstacle clicked at (" + x + ", " + y + ")");
+    }
+
+    @Override
+    public int getPrice() {
+        return 50;
     }
 
 }

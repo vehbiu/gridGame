@@ -1,6 +1,7 @@
 package me.vehbi.gridgame.game;
 
 import me.vehbi.gridgame.game.items.Item;
+import me.vehbi.gridgame.views.PlayerPicker;
 
 public class OwnedItem {
     private final Item item;

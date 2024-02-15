@@ -14,8 +14,8 @@ public class Player {
     public Player(String name) {
         this.name = name;
         this.score = 0;
-        items.add(new OwnedItem(new Obstacle(), Math.max(1, (int) (Math.random() * 10))));
-        items.add(new OwnedItem(new ExplodingItem(), Math.max(1, (int) (Math.random() * 10))));
+        items.add(new OwnedItem(new Obstacle(this), Math.max(1, (int) (Math.random() * 10))));
+        items.add(new OwnedItem(new ExplodingItem(this), Math.max(1, (int) (Math.random() * 10))));
     }
 
     public ArrayList<OwnedItem> getItems() {
