@@ -39,7 +39,7 @@ public abstract class Item {
     public abstract int getPrice();
 
     public String toString() {
-        return name + " - " + symbol;
+        return name + " - " + symbol + " - $" + getPrice();
     }
 
 

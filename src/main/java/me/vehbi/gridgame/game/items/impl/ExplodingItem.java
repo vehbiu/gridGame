@@ -14,7 +14,6 @@ public class ExplodingItem extends Item {
     public ExplodingItem(Player owner) {
         super("Bomb", "\uD83D\uDCA3", owner);
     }
-    public final static int PRICE = 50;
     private final int RADIUS = 3;
     final long ANIMATION_TIME = 100_000_000L;
 

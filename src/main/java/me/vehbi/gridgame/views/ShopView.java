@@ -13,6 +13,7 @@ import me.vehbi.gridgame.game.Player;
 import me.vehbi.gridgame.game.items.Item;
 import me.vehbi.gridgame.game.items.impl.ExplodingItem;
 import me.vehbi.gridgame.game.items.impl.Normal;
+import me.vehbi.gridgame.util.NotifUtil;
 
 import java.util.ArrayList;
 
@@ -30,25 +31,7 @@ public class ShopView {
         container.setSpacing(10);
         container.getChildren().add(shopItems);
 
-        final Button buy = new Button("Buy Now");
-
-        buy.setOnMouseClicked(e -> {
-            Item selected = shopItems.getSelectionModel().getSelectedItem();
-            if (selected == null) return;
-            if (PlayerPicker.getSelected().getScore() < selected.getPrice()) {
-                return;
-            }
-            PlayerPicker.getSelected().setScore(PlayerPicker.getSelected().getScore() - selected.getPrice());
-            ArrayList<OwnedItem> ownedItems = PlayerPicker.getSelected().getItems();
-            for (OwnedItem ownedItem : ownedItems) {
-                if (ownedItem.getItem().equals(selected)) {
-                    ownedItem.add(1);
-                    break;
-                }
-            }
-            PlayerPicker.getSelected().getItems().add(new OwnedItem(selected, 1));
-        });
-        buy.setPrefWidth(200);
+        final Button buy = getBuyBtn();
         container.getChildren().add(buy);
 
         stage.setScene(new Scene(container, 200, 300));
@@ -58,6 +41,33 @@ public class ShopView {
         stage.setX(Screen.getPrimary().getVisualBounds().getMaxX() - (stage.getWidth() + 100));
 
         stage.show();
+    }
+
+    private static Button getBuyBtn() {
+        final Button buy = new Button("Buy Now");
+
+        buy.setOnMouseClicked(e -> {
+            Item selected = shopItems.getSelectionModel().getSelectedItem();
+            if (selected == null) return;
+            Player player = PlayerPicker.getSelected();
+            if (player.getScore() < selected.getPrice()) {
+                NotifUtil.showError("You don't have enough money!");
+                return;
+            }
+            player.setScore(player.getScore() - selected.getPrice());
+            ArrayList<OwnedItem> ownedItems = player.getItems();
+            for (OwnedItem ownedItem : ownedItems) {
+                if (ownedItem.getItem().equals(selected)) {
+                    ownedItem.add(1);
+                    PlayerPicker.reloadData();
+                    break;
+                }
+            }
+            player.getItems().add(new OwnedItem(selected, 1));
+            PlayerPicker.reloadData();
+        });
+        buy.setPrefWidth(200);
+        return buy;
     }
 
 
