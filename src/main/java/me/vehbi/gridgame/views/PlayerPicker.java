@@ -56,7 +56,12 @@ public final class PlayerPicker extends Application {
     }
 
     public static void reloadData() {
+        if (playerItems.getItems().size() != selected.getItems().size()) {
+            playerItems.getItems().clear();
+            playerItems.getItems().addAll(selected.getItems());
+        }
         playerItems.refresh();
+        playerInfo.setText(String.format("Score: %d", selected.getScore()));
 //        setCurrent(selected);
     }
 

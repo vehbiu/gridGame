@@ -78,11 +78,9 @@ public class GameController {
                     });
                 } else {
                     btn.setOnMouseClicked(e -> {
-//                        System.out.println("=".repeat(20));
-//                        System.out.printf("Clicked (%d, %d)\n", x, y);
-//                        System.out.println("=".repeat(20));
                         if (board[x][y].getItem() != null) {
                             board[x][y].getItem().onMouseClick(x, y);
+//                            PlayerPicker.getSelected().removeItem(board[x][y].getItem());
                         }
                     });
                     btn.setCursor(disabledCursor);

@@ -94,7 +94,9 @@ public class BoardItem {
         }
 
         final OwnedItem oitem = PlayerPicker.getSelectedItem();
-        oitem.remove(1);
+        PlayerPicker.getSelected().removeItem(oitem.getItem());
+
+//        oitem.remove(1);
         final Item itm = oitem.getItem();
         (new AnimationTimer() {
             @FXML
@@ -159,6 +161,8 @@ public class BoardItem {
 
             }
         }).start();
+
+        PlayerPicker.reloadData();
 
     }
 
