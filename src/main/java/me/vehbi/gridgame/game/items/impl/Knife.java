@@ -4,11 +4,11 @@ import me.vehbi.gridgame.game.items.Item;
 
 public class Knife extends Item {
     public Knife() {
-        super("Obstacle", "\uD83D\uDD2A", "Breaks all obstacles in the path.");
+        super("Knife", "\uD83D\uDD2A", "Breaks all obstacles in the path.");
     }
-    public Knife(Player owner) {
-        super("Obstacle", "\uD83D\uDD2A", owner, "Breaks all obstacles in the path.");
-    }
+//    public Knife(Player owner) {
+//        super("Knife", "\uD83D\uDD2A", owner, "Breaks all obstacles in the path.");
+//    }
 
     @Override
     public void _onMouseClick(final int x, final int y) {
@@ -16,7 +16,7 @@ public class Knife extends Item {
 
     @Override
     public int getPrice() {
-        return 10;
+        return 60;
     }
 
 

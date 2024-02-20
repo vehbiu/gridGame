@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import me.vehbi.gridgame.GameController;
 import me.vehbi.gridgame.game.items.Item;
+import me.vehbi.gridgame.game.items.impl.Knife;
 import me.vehbi.gridgame.game.items.impl.Obstacle;
 import me.vehbi.gridgame.views.PlayerPicker;
 
@@ -96,7 +97,6 @@ public class BoardItem {
         final OwnedItem oitem = PlayerPicker.getSelectedItem();
         PlayerPicker.getSelected().removeItem(oitem.getItem());
 
-//        oitem.remove(1);
         final Item itm = oitem.getItem();
         (new AnimationTimer() {
             @FXML
@@ -120,18 +120,16 @@ public class BoardItem {
                 GameController.IS_MOVING = true;
                 lastWent[0] = System.currentTimeMillis();
                 switch (startedPos) {
-
                     case BOTTOM -> {
-                        if (newY.get() <= 0 || GameController.board[x][newY.get() - 1].cantMove()) {
+                        if (newY.get() <= 0 || GameController.board[x][newY.get() - 1].cantMove(itm)) {
                             _stop();
                             return;
                         }
-//                        System.out.println("Moving to " + newY.get());
                         GameController.board[x][newY.get()].setItem(null);
                         GameController.board[x][newY.decrementAndGet()].setItem(itm);
                     }
                     case TOP -> {
-                        if (newY.get() >= (GameController.SIZE - 1) || GameController.board[x][newY.get() + 1].cantMove()) {
+                        if (newY.get() >= (GameController.SIZE - 1) || GameController.board[x][newY.get() + 1].cantMove(itm)) {
                             _stop();
                             return;
                         }
@@ -140,7 +138,7 @@ public class BoardItem {
                     }
 
                     case LEFT -> {
-                        if (newX.get() >= (GameController.SIZE - 1) || GameController.board[newX.get() + 1][y].cantMove()) {
+                        if (newX.get() >= (GameController.SIZE - 1) || GameController.board[newX.get() + 1][y].cantMove(itm)) {
                             _stop();
                             return;
                         }
@@ -149,7 +147,7 @@ public class BoardItem {
                     }
 
                     case RIGHT -> {
-                        if (newX.get() <= 0 || GameController.board[newX.get() - 1][y].cantMove()) {
+                        if (newX.get() <= 0 || GameController.board[newX.get() - 1][y].cantMove(item)) {
                             _stop();
                             return;
                         }
@@ -166,11 +164,14 @@ public class BoardItem {
 
     }
 
-    public boolean cantMove() {
+    public boolean cantMove(Item _item) {
+        if (_item instanceof Knife && !isBorder()) {
+            PlayerPicker.getSelected().addScore(15);
+            PlayerPicker.reloadData();
+            System.out.println("Knife used");
+            return false;
+        }
         return isOccupied || isBorder() || item != null;
-//        return isOccupied || isBorder() || (
-//                GameController.board[x][y].getItem() != null
-//        );
     }
 
     public void setOccupied(boolean occupied) {

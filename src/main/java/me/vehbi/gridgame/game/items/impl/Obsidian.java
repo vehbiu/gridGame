@@ -7,9 +7,9 @@ public class Obsidian extends Item {
     public Obsidian() {
         super("Obsidian", "❌", "Non-exploding, permanent block.");
     }
-    public Obsidian(Player owner) {
-        super("Obsidian", "❌", owner, "Non-exploding, permanent block.");
-    }
+//    public Obsidian(Player owner) {
+//        super("Obsidian", "❌", owner, "Non-exploding, permanent block.");
+//    }
 
     @Override
     public void _onMouseClick(int x, int y) {

@@ -11,6 +11,7 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import me.vehbi.gridgame.game.Player;
 import me.vehbi.gridgame.game.items.Item;
+import me.vehbi.gridgame.game.items.impl.Knife;
 import me.vehbi.gridgame.game.items.impl.Obsidian;
 import me.vehbi.gridgame.game.items.impl.Obstacle;
 import me.vehbi.gridgame.game.items.impl.bomb.Bomb;
@@ -19,7 +20,9 @@ import me.vehbi.gridgame.util.NotifUtil;
 
 public class ShopView {
     private static final ListView<Item> shopItems = new ListView<>() {{
-        getItems().addAll(new Bomb(), new OBomb(), new Obstacle(), new Obsidian());
+        getItems().addAll(
+                new Bomb(), new OBomb(), new Obstacle(), new Obsidian(), new Knife()
+        );
     }};
 
 
