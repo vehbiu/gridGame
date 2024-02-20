@@ -61,7 +61,7 @@ public class GameController {
                 btn.setPrefSize(40, 40);
                 board[j][i] = new BoardItem(btn, j, i);
                 if ((Math.random() < 0.1) && !board[j][i].isBorder()) {
-                    board[j][i].setItem(new Obstacle());
+                    board[j][i].setItem(new Obstacle(PlayerPicker.getPlayers().get((int) (Math.random() * PlayerPicker.getPlayers().size()))));
                 }
 //                System.out.println(btn.getStylesheets());
                 btn.getStyleClass().add("grid-btn");

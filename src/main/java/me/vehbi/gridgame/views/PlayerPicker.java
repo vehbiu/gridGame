@@ -32,7 +32,7 @@ public final class PlayerPicker extends Application {
 
     public static OwnedItem getSelectedItem() {
         OwnedItem s = playerItems.getSelectionModel().getSelectedItem();
-        return (s != null) ? s : selected.getItems().get(0);
+        return (s != null) ? s : selected.getItems().getFirst();
     }
     public static ObservableList<Player> getPlayers() {
         return players.getItems();
@@ -48,8 +48,10 @@ public final class PlayerPicker extends Application {
     public static void setCurrent(Player player) {
         selected = player;
         players.getSelectionModel().select(player);
+        players.getFocusModel().focus(players.getItems().indexOf(player));
         if (selected == null) return;
         current.setText(selected.getName());
+        current.setFill(selected.getColor());
         playerInfo.setText(String.format("Score: %d", selected.getScore()));
         playerItems.getItems().clear();
         playerItems.getItems().addAll(selected.getItems());

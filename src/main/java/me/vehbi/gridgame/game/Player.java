@@ -1,7 +1,8 @@
 package me.vehbi.gridgame.game;
 
+import javafx.scene.paint.Color;
 import me.vehbi.gridgame.game.items.Item;
-import me.vehbi.gridgame.game.items.impl.ExplodingItem;
+import me.vehbi.gridgame.game.items.impl.bomb.Bomb;
 import me.vehbi.gridgame.game.items.impl.Obstacle;
 import me.vehbi.gridgame.views.PlayerPicker;
 
@@ -11,12 +12,14 @@ public class Player {
     private final String name;
     private int score;
     private final ArrayList<OwnedItem> items = new ArrayList<>();
+    private final Color color;
 
     public Player(String name) {
         this.name = name;
         this.score = 0;
+        this.color = Color.color(Math.random(), Math.random(), Math.random());
         items.add(new OwnedItem(new Obstacle(this), Math.max(1, (int) (Math.random() * 10))));
-        items.add(new OwnedItem(new ExplodingItem(this), Math.max(1, (int) (Math.random() * 10))));
+        items.add(new OwnedItem(new Bomb(this), Math.max(1, (int) (Math.random() * 10))));
     }
 
     public void addItem(Item item) {
@@ -27,6 +30,7 @@ public class Player {
             }
         }
         items.add(new OwnedItem(item, 1));
+        PlayerPicker.reloadData();
     }
 
     public void removeItem(Item item) {
@@ -65,5 +69,13 @@ public class Player {
 
     public String toString() {
         return name;
+    }
+
+    public Color getColor() {
+        return color;
+    }
+
+    public String getColorHex() {
+        return String.format("#%02x%02x%02x", (int) (color.getRed() * 255), (int) (color.getGreen() * 255), (int) (color.getBlue() * 255));
     }
 }

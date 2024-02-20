@@ -6,6 +6,7 @@ import me.vehbi.gridgame.views.PlayerPicker;
 public class OwnedItem {
     private final Item item;
     private int count;
+
     public OwnedItem(Item item, int count) {
         this.item = item;
         this.count = count;
@@ -22,6 +23,7 @@ public class OwnedItem {
     public void add(int n) {
         count += n;
     }
+
     public void remove(int n) {
         count -= n;
     }

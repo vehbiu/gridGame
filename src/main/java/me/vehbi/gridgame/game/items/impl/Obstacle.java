@@ -5,10 +5,10 @@ import me.vehbi.gridgame.game.items.Item;
 
 public class Obstacle extends Item {
     public Obstacle() {
-        super("Obstacle", "-");
+        super("Obstacle", "O", "Blocks the path");
     }
     public Obstacle(Player owner) {
-        super("Obstacle", "-", owner);
+        super("Obstacle", "O", owner, "Blocks the path");
     }
 
     @Override

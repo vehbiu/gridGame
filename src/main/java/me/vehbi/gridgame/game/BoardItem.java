@@ -183,6 +183,8 @@ public class BoardItem {
 
     public void setItem(Item item) {
         this.item = item;
+//        set color
+        this.button.setStyle(item == null ? "" : "-fx-background-color: " + item.getOwner().getColorHex());
 //        System.out.println("Setting item " + item);
         this.button.setText(item == null ? "" : item.getSymbol());
     }

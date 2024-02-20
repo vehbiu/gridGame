@@ -1,19 +1,17 @@
 package me.vehbi.gridgame.game.items.impl;
-
 import me.vehbi.gridgame.game.Player;
 import me.vehbi.gridgame.game.items.Item;
 
-public class Normal extends Item {
-    public Normal() {
-        super("Obstacle", "X");
+public class Knife extends Item {
+    public Knife() {
+        super("Obstacle", "\uD83D\uDD2A", "Breaks all obstacles in the path.");
     }
-    public Normal(Player owner) {
-        super("Obstacle", "X", owner);
+    public Knife(Player owner) {
+        super("Obstacle", "\uD83D\uDD2A", owner, "Breaks all obstacles in the path.");
     }
 
     @Override
     public void _onMouseClick(final int x, final int y) {
-        System.out.println("Obstacle clicked at (" + x + ", " + y + ")");
     }
 
     @Override
@@ -21,4 +19,6 @@ public class Normal extends Item {
         return 10;
     }
 
+
 }
+

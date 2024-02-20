@@ -6,21 +6,22 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-import me.vehbi.gridgame.game.OwnedItem;
 import me.vehbi.gridgame.game.Player;
 import me.vehbi.gridgame.game.items.Item;
-import me.vehbi.gridgame.game.items.impl.ExplodingItem;
-import me.vehbi.gridgame.game.items.impl.Normal;
+import me.vehbi.gridgame.game.items.impl.Obsidian;
+import me.vehbi.gridgame.game.items.impl.Obstacle;
+import me.vehbi.gridgame.game.items.impl.bomb.Bomb;
+import me.vehbi.gridgame.game.items.impl.bomb.OBomb;
 import me.vehbi.gridgame.util.NotifUtil;
-
-import java.util.ArrayList;
 
 public class ShopView {
     private static final ListView<Item> shopItems = new ListView<>() {{
-        getItems().addAll(new ExplodingItem(), new Normal());
+        getItems().addAll(new Bomb(), new OBomb(), new Obstacle(), new Obsidian());
     }};
+
 
     public static void start() {
         Stage stage = new Stage();
@@ -31,13 +32,20 @@ public class ShopView {
         container.setSpacing(10);
         container.getChildren().add(shopItems);
 
+        final Text desc = new Text("Select an item to buy");
+        container.getChildren().add(desc);
+        shopItems.setOnMouseClicked(e -> {
+            Item selected = shopItems.getSelectionModel().getSelectedItem();
+            if (selected == null) return;
+            desc.setText(selected.getDescription());
+        });
+
         final Button buy = getBuyBtn();
         container.getChildren().add(buy);
 
         stage.setScene(new Scene(container, 200, 300));
         stage.setWidth(200);
 
-        System.out.println(stage.getWidth());
         stage.setX(Screen.getPrimary().getVisualBounds().getMaxX() - (stage.getWidth() + 100));
 
         stage.show();
@@ -48,23 +56,21 @@ public class ShopView {
 
         buy.setOnMouseClicked(e -> {
             Item selected = shopItems.getSelectionModel().getSelectedItem();
-            if (selected == null) return;
+//            selected = switch (selected.getName()) {
+//                case "Bomb" -> new Bomb();
+//                case "OtBomb" -> new OBomb();
+//                case "Obstacle" -> new Obstacle();
+//                case "Obsidian" -> new Obsidian();
+//                default -> selected;
+//            };
+//            if (selected == null) return;
             Player player = PlayerPicker.getSelected();
             if (player.getScore() < selected.getPrice()) {
                 NotifUtil.showError("You don't have enough money!");
                 return;
             }
             player.setScore(player.getScore() - selected.getPrice());
-            ArrayList<OwnedItem> ownedItems = player.getItems();
-            for (OwnedItem ownedItem : ownedItems) {
-                if (ownedItem.getItem().equals(selected)) {
-                    ownedItem.add(1);
-                    PlayerPicker.reloadData();
-                    break;
-                }
-            }
-            player.getItems().add(new OwnedItem(selected, 1));
-            PlayerPicker.reloadData();
+            player.addItem(selected);
         });
         buy.setPrefWidth(200);
         return buy;
