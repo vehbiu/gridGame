@@ -8,5 +8,4 @@ module me.vehbi.gridgame {
     opens me.vehbi.gridgame to javafx.fxml;
     exports me.vehbi.gridgame;
     exports me.vehbi.gridgame.game;
-    exports me.vehbi.gridgame.game.items;
 }
