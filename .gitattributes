@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Generated files, not counted in language stats
+exportToHTML/** linguist-generated
+target/** linguist-generated
